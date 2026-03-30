@@ -7,11 +7,12 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
-  Image,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { kavitaAPI, Library, Series } from '../../services/kavitaAPI';
-import { SeriesCard } from '../../components/SeriesCard';
+import { SeriesCard, useGridColumns } from '../../components/SeriesCard';
+import SeriesContextMenu from '../../components/SeriesContextMenu';
+import { useSeriesContextMenu } from '../../hooks/useSeriesContextMenu';
 import { Colors, Typography, Spacing, Radius } from '../../constants/theme';
 
 function LibraryTypeLabel(type: number): string {
@@ -25,6 +26,8 @@ function LibraryTypeLabel(type: number): string {
 
 export default function LibrariesScreen() {
   const router = useRouter();
+  const { numColumns, cardWidth } = useGridColumns();
+  const { ctx: ctxMenu, openMenu, closeMenu, openDetail } = useSeriesContextMenu();
   const [libraries, setLibraries] = useState<Library[]>([]);
   const [selectedLibrary, setSelectedLibrary] = useState<Library | null>(null);
   const [series, setSeries] = useState<Series[]>([]);
@@ -130,9 +133,10 @@ export default function LibrariesScreen() {
 
       {/* Series grid */}
       <FlatList
+        key={numColumns}
         data={series}
         keyExtractor={(item) => item.id.toString()}
-        numColumns={3}
+        numColumns={numColumns}
         contentContainerStyle={styles.grid}
         columnWrapperStyle={styles.row}
         refreshControl={
@@ -166,8 +170,18 @@ export default function LibrariesScreen() {
           <SeriesCard
             series={item}
             onPress={() => router.push(`/series/${item.id}`)}
+            onContextMenu={openMenu}
+            cardWidth={cardWidth}
           />
         )}
+      />
+      <SeriesContextMenu
+        visible={ctxMenu.visible}
+        seriesId={ctxMenu.seriesId}
+        seriesName={ctxMenu.seriesName}
+        position={ctxMenu.position}
+        onClose={closeMenu}
+        onOpenDetail={openDetail}
       />
     </View>
   );
