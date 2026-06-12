@@ -88,3 +88,10 @@
 
     encode gzip
 }
+
+# ── Dockhand Container Manager ───────────────────────────────────────────────
+# Access at: http://localhost:8080 or http://100.x.x.x:8080
+:8080 {
+    reverse_proxy dockhand:3000
+    encode gzip
+}
