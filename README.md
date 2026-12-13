@@ -259,3 +259,7 @@ Both services provide files you can directly add to your Kavita and Audiobookshe
 ## License
 
 MIT — use freely for your personal self-hosted setup.
+
+---
+
+Licensed under the [MIT License](LICENSE). © 2026 Hephaestus Workshop.
