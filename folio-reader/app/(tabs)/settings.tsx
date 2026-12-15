@@ -289,7 +289,7 @@ function KavitaConfigModal({ visible, onClose, onSuccess }: { visible: boolean; 
                 style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: Radius.md, padding: Spacing.base, fontSize: Typography.base, color: colors.textPrimary }}
                 value={url}
                 onChangeText={setUrl}
-                placeholder="192.168.1.100:8050 or http://..."
+                placeholder="192.0.2.10:8050 or http://..."
                 placeholderTextColor={colors.textMuted}
                 autoCapitalize="none"
                 autoCorrect={false}

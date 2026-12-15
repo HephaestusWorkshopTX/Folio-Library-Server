@@ -48,3 +48,7 @@ dockhand_data/
 
 # Local cover assets (not used by app code)
 custom-covers/
+.env
+.pii-blocklist
+*.db
+certs/

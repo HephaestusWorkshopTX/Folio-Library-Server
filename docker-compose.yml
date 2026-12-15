@@ -4,10 +4,10 @@ services:
     container_name: kavita
     volumes:
       - ./kavita_data:/kavita/config:rw
-      - /path/to/media/Library/EBooks:/Books/ebooks:rw
-      - /path/to/media/Library/GraphicNovels:/Books/graphicnovels:rw
-      - /path/to/media/Library/Comics:/Books/comics:rw
-      - /path/to/media/Library/Manga:/Books/manga:rw
+      - ${MEDIA_LIBRARY_ROOT}/EBooks:/Books/ebooks:rw
+      - ${MEDIA_LIBRARY_ROOT}/GraphicNovels:/Books/graphicnovels:rw
+      - ${MEDIA_LIBRARY_ROOT}/Comics:/Books/comics:rw
+      - ${MEDIA_LIBRARY_ROOT}/Manga:/Books/manga:rw
     restart: unless-stopped
     networks:
       - media-network
@@ -18,8 +18,8 @@ services:
     volumes:
       - ./abs_config:/config:rw
       - ./abs_metadata:/metadata:rw
-      - /path/to/media/Library/Audio/Audiobooks:/audiobooks:rw
-      - /path/to/media/Library/Audio/Podcasts:/podcasts:rw
+      - ${MEDIA_LIBRARY_ROOT}/Audio/Audiobooks:/audiobooks:rw
+      - ${MEDIA_LIBRARY_ROOT}/Audio/Podcasts:/podcasts:rw
     restart: unless-stopped
     networks:
       - media-network
