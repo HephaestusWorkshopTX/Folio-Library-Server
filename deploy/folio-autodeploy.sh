@@ -5,7 +5,7 @@
 set -euo pipefail
 
 REPO_DIR="${FOLIO_REPO_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
-REMOTE="${FOLIO_DEPLOY_REMOTE:-https://github.com/raffenit/Folio-Library-Server.git}"
+REMOTE="${FOLIO_DEPLOY_REMOTE:-https://github.com/HephaestusWorkshopTX/Folio-Library-Server.git}"
 BRANCH="${FOLIO_DEPLOY_BRANCH:-main}"
 SERVICES="${FOLIO_DEPLOY_SERVICES:-folio webhook-server}"
 STATE_DIR="${STATE_DIRECTORY:-/var/lib/folio-autodeploy}"
