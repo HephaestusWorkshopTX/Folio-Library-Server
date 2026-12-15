@@ -40,9 +40,9 @@ To maintain compatibility across slightly different ABS deployments and proxy co
 ---
 
 ## Key Files
-- [audiobookshelfAPI.ts](file:///home/user/Documents/Projects/Folio/folio-reader/services/audiobookshelfAPI.ts): Main service logic.
-- [AudioPlayerContext.tsx](file:///home/user/Documents/Projects/Folio/folio-reader/contexts/AudioPlayerContext.tsx): Emits playback lifecycle events.
-- [[id].tsx](file:///home/user/Documents/Projects/Folio/folio-reader/app/(tabs)/audiobook/[id].tsx): Consumes metadata and reacts to sync events.
+- [audiobookshelfAPI.ts](../services/audiobookshelfAPI.ts): Main service logic.
+- [AudioPlayerContext.tsx](../contexts/AudioPlayerContext.tsx): Emits playback lifecycle events.
+- [[id].tsx](../app/(tabs)/audiobook/[id].tsx): Consumes metadata and reacts to sync events.
 
 ---
 

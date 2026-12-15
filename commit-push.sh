@@ -34,12 +34,12 @@ else
 fi
 
 # Push to local backup
-BACKUP="/path/to/media/Backups/folio-library-server.git"
-if [[ -d "$BACKUP" ]]; then
+BACKUP="${FOLIO_BACKUP_REPO:-}"
+if [[ -n "$BACKUP" && -d "$BACKUP" ]]; then
     echo "Pushing to local backup..."
     git push "$BACKUP" "$BRANCH"
 else
-    echo "Local backup not found at $BACKUP"
+    echo "Local backup skipped — set FOLIO_BACKUP_REPO to enable"
 fi
 
 # Push to deploy remote (triggers post-receive auto-deploy on frankenstein)

@@ -29,7 +29,7 @@
 |-----|---------------------|-------|--------------|
 | Kavita API | v1 | `http://localhost:8050/api` | |
 | Audiobookshelf API | v1 | `http://localhost:13378/api` | |
-| Folio PWA | | `http://100.x.x.x:3001` | |
+| Folio PWA | | `http://<tailscale-ip>:3001` | |
 
 ---
 

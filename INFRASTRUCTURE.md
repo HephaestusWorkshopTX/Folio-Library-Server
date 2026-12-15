@@ -34,15 +34,15 @@ Update Apps:      `docker compose pull && docker compose up -d`
 
 
 
-Kavita: http://100.x.x.x:8050
+Kavita: http://<tailscale-ip>:8050
 
-Audiobookshelf: http://100.x.x.x:81
+Audiobookshelf: http://<tailscale-ip>:81
 
-Folio PWA: http://100.x.x.x:3001
+Folio PWA: http://<tailscale-ip>:3001
 
-Dockhand: http://100.x.x.x:8080
+Dockhand: http://<tailscale-ip>:8080
 
-n8n (Workflows): http://100.x.x.x:5679
+n8n (Workflows): http://<tailscale-ip>:5679
 
 Direct (Backup): localhost:5000 or localhost:13378
 
@@ -52,27 +52,27 @@ Direct (Backup): localhost:5000 or localhost:13378
 
 
 
-The docker-compose.yml maps your library into the containers from `/path/to/media/Library/`.
+The docker-compose.yml maps your library into the containers from `<media-root>`.
 
 When adding libraries inside the apps, use these Internal Paths:
 
 ### Kavita Volumes:
 
-`/path/to/media/Library/EBooks` ➔ `/Books/ebooks`
+`<media-root>` ➔ `/Books/ebooks`
 
-`/path/to/media/Library/GraphicNovels` ➔ `/Books/graphicnovels`
+`<media-root>` ➔ `/Books/graphicnovels`
 
-`/path/to/media/Library/Comics` ➔ `/Books/comics`
+`<media-root>` ➔ `/Books/comics`
 
-`/path/to/media/Library/Manga` ➔ `/Books/manga`
+`<media-root>` ➔ `/Books/manga`
 
 Config stored in: `./kavita_data`
 
 ### Audiobookshelf Volumes:
 
-`/path/to/media/Library/Audio/Audiobooks` ➔ `/audiobooks`
+`<media-root>` ➔ `/audiobooks`
 
-`/path/to/media/Library/Audio/Podcasts` ➔ `/podcasts`
+`<media-root>` ➔ `/podcasts`
 
 Config stored in: `./abs_config` and `./abs_metadata`
 

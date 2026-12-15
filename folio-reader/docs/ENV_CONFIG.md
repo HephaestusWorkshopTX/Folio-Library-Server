@@ -66,10 +66,10 @@ If `*_URL` is **not** set, the URL is auto-constructed from:
 Example:
   PUBLIC_SERVER_URL = http://100.x.x.x:9000
   KAVITA_PORT       = 8050
-  → Kavita URL: http://100.x.x.x:8050
+  → Kavita URL: http://<tailscale-ip>:8050
 
   ABS_PORT = 81
-  → ABS URL: http://100.x.x.x:81
+  → ABS URL: http://<tailscale-ip>:81
 ```
 
 This is ideal when all services (Kavita, ABS, profile sync) run on the same machine behind the same reverse proxy.
