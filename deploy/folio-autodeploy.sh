@@ -55,6 +55,27 @@ fi
 echo "Rebuilding $SERVICES at ${head:0:7}"
 cd "$REPO_DIR"
 # shellcheck disable=SC2086
+
+# Remove containers squatting on this project's container names without belonging
+# to it. Compose only adopts containers carrying its own project labels — after a
+# directory rename, fresh clone, or manual start, a foreign container with a
+# conflicting name hard-fails `up` with "name already in use".
+remove_orphaned_container_conflicts() {
+  local owned name id
+  owned="$($DOCKER compose ps -aq 2>/dev/null || true)"
+  $DOCKER compose config 2>/dev/null \
+    | awk '$1=="container_name:"{print $2}' \
+    | while read -r name; do
+        [ -z "$name" ] && continue
+        id="$($DOCKER ps -aq --filter "name=^/${name}$" | head -1)"
+        if [ -n "$id" ] && ! printf '%s\n' "$owned" | grep -qF "$id"; then
+          echo "Removing orphaned container occupying '$name' (not part of this compose project)"
+          $DOCKER rm -f "$id" >/dev/null
+        fi
+      done
+}
+
+remove_orphaned_container_conflicts
 APP_GIT_SHA="${head:0:7}" $DOCKER compose up -d --build $SERVICES
 echo "$head" > "$STATE_DIR/deployed-sha"
 echo "Deployed ${head:0:7}"
