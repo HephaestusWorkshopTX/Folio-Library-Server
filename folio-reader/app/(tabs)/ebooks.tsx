@@ -8,8 +8,6 @@ import {
   ActivityIndicator,
   TouchableOpacity,
   Platform,
-  GestureResponderEvent,
-  Image,
   Modal,
   TextInput,
   KeyboardAvoidingView,
@@ -18,7 +16,6 @@ import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { kavitaAPI, Series, Genre, Tag, Collection } from '../../services/kavitaAPI';
 import { useAuth } from '../../contexts/AuthContext';
-import { getButtonGradient } from '../../constants/theme';
 import { useTheme } from '../../contexts/ThemeContext';
 import { SeriesCard } from '../../components/SeriesCard';
 import { useGridColumns } from '../../hooks/useGridColumns';
@@ -284,7 +281,7 @@ export default function EbooksScreen() {
   const [selectedAuthorIds, setSelectedAuthorIds] = useState<number[]>([]);
 
   const [recentSeries, setRecentSeries] = useState<Series[]>([]);
-  const [recentSeriesLoaded, setRecentSeriesLoaded] = useState(false);
+  const [_recentSeriesLoaded, setRecentSeriesLoaded] = useState(false);
   const [series, setSeries] = useState<Series[]>([]);
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
@@ -302,7 +299,7 @@ export default function EbooksScreen() {
   const [loading, setLoading] = useState(true);
   const [seriesLoading, setSeriesLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [coverVersion, setCoverVersion] = useState(0); // Increment to force cover refresh after upload
+  const [coverVersion] = useState(0); // Increment to force cover refresh after upload
 
   const [libraries, setLibraries] = useState<any[]>([]);
   const [selectedLibraryIds, setSelectedLibraryIds] = useState<number[]>([]);
@@ -731,18 +728,6 @@ export default function EbooksScreen() {
   }, [isSelectionMode]);
 
   // Multi-select handlers
-  const toggleSelection = (id: string | number) => {
-    setSelectedIds(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(id)) {
-        newSet.delete(id);
-      } else {
-        newSet.add(id);
-      }
-      return newSet;
-    });
-  };
-
   const selectAll = () => {
     setSelectedIds(new Set(series.map(s => s.id)));
   };

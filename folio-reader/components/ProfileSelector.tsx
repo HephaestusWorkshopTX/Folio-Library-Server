@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -90,7 +90,7 @@ interface ProfileSelectorProps {
   onAddProfile?: () => void;
 }
 
-export function ProfileSelector({ onSelectProfile, onAddProfile }: ProfileSelectorProps) {
+export function ProfileSelector({ onSelectProfile, onAddProfile: _onAddProfile }: ProfileSelectorProps) {
   const { profiles, loading, hasLegacyData, migrateLegacyData, createProfile, selectProfile, updateProfile, deleteProfile, importCloudProfiles, syncApiKey, syncServerUrl } = useProfile();
   const [showAddModal, setShowAddModal] = useState(false);
   const [newProfileName, setNewProfileName] = useState('');
@@ -476,7 +476,7 @@ function CloudImportModal({
               break;
             }
           }
-        } catch (e) {
+        } catch {
           // Try next candidate
         }
       }

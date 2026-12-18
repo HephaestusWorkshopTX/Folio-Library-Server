@@ -17,7 +17,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 // Hooks & Services
 import { useLibraryItem } from '@/hooks/useLibraryItem';
-import { kavitaAPI, pickBestFile, BookTocEntry } from '@/services/kavitaAPI';
+import { kavitaAPI, BookTocEntry } from '@/services/kavitaAPI';
 import { LibraryVolume, LibraryChapter, LibrarySeriesDetail } from '@/services/LibraryProvider';
 import { useAudioPlayer } from '@/contexts/AudioPlayerContext';
 import { absAPI, ABSLibraryItem } from '@/services/audiobookshelfAPI';
@@ -164,7 +164,7 @@ export default function SeriesDetailScreen() {
   const [summaryExpanded, setSummaryExpanded] = useState(false);
   const [coverKey, setCoverKey] = useState(0);
   const [matchingAudiobook, setMatchingAudiobook] = useState<ABSLibraryItem | null>(null);
-  const [searchingAudiobook, setSearchingAudiobook] = useState(false);
+  const [_searchingAudiobook, setSearchingAudiobook] = useState(false);
   const [tocEntries, setTocEntries] = useState<BookTocEntry[] | null>(null);
   const [tocLoading, setTocLoading] = useState(false);
   const [siblingDetails, setSiblingDetails] = useState<LibrarySeriesDetail[]>([]);
@@ -374,8 +374,9 @@ export default function SeriesDetailScreen() {
   // Shared save path for inline title/author edits — sets saving, surfaces
   // errors inline (Alert is unreliable on web), refreshes on success.
   async function saveField(kind: 'title' | 'author', value: string, current: string) {
+    const setEditing = kind === 'title' ? setEditingTitle : setEditingAuthor;
     if (!detail || value.trim() === current) {
-      kind === 'title' ? setEditingTitle(false) : setEditingAuthor(false);
+      setEditing(false);
       return;
     }
     setSaving(true);
@@ -387,11 +388,11 @@ export default function SeriesDetailScreen() {
           : { id: detail.id, authorName: value.trim() }
       );
       refresh();
-      kind === 'title' ? setEditingTitle(false) : setEditingAuthor(false);
+      setEditing(false);
     } catch (e: any) {
       setSaveError(e?.message || `Failed to update ${kind}`);
       // onBlur may have already closed the editor — reopen it so the error shows
-      kind === 'title' ? setEditingTitle(true) : setEditingAuthor(true);
+      setEditing(true);
     } finally {
       setSaving(false);
     }

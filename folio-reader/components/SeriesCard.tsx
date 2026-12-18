@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState, useMemo } from 'react';
+import React, { useRef, useEffect, useMemo } from 'react';
 import {
   View,
   Text,
@@ -13,7 +13,6 @@ import { LibraryFactory } from '../services/LibraryFactory';
 import { Typography, Spacing, Radius } from '../constants/theme';
 import { useTheme } from '../contexts/ThemeContext';
 import { Ionicons } from '@expo/vector-icons';
-import { useGridColumns } from '../hooks/useGridColumns';
 import { useCoverVersion } from '../services/coverVersion';
 
 interface Props {

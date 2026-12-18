@@ -30,32 +30,34 @@ export function useSeriesContextMenu() {
 ## Component Integration
 
 ### 1. Web Context Menu (Right Click)
+
 ```typescript
 useEffect(() => {
   if (Platform.OS !== 'web' || !onContextMenu) return;
-  
+
   const el = containerRef.current as any as HTMLElement;
   if (!el) return;
-  
+
   const handler = (e: MouseEvent) => {
     e.preventDefault();
     onContextMenu(itemId, itemTitle, e.clientX, e.clientY);
   };
-  
+
   el.addEventListener('contextmenu', handler);
   return () => el.removeEventListener('contextmenu', handler);
 }, [onContextMenu, itemId, itemTitle]);
 ```
 
 ### 2. Native Long Press
+
 ```typescript
 <TouchableOpacity
   onPress={onPress}
   onLongPress={onContextMenu ? (e) => {
     onContextMenu(
-      itemId, 
-      itemTitle, 
-      e.nativeEvent.pageX, 
+      itemId,
+      itemTitle,
+      e.nativeEvent.pageX,
       e.nativeEvent.pageY
     );
   } : undefined}
@@ -64,6 +66,7 @@ useEffect(() => {
 ```
 
 ### 3. Menu Component
+
 ```typescript
 // GenreTagContextMenu.tsx or SeriesContextMenu.tsx
 interface Props {
@@ -78,18 +81,18 @@ interface Props {
 
 export default function ContextMenu({ visible, x, y, itemId, itemTitle, onClose, onAction }: Props) {
   const { colors } = useTheme();
-  
+
   if (!visible) return null;
-  
+
   return (
     <Modal transparent visible={visible} animationType="fade">
       <TouchableOpacity style={styles.overlay} onPress={onClose}>
-        <View style={[styles.menu, { 
-          position: 'absolute', 
-          left: x, 
+        <View style={[styles.menu, {
+          position: 'absolute',
+          left: x,
           top: y,
           backgroundColor: colors.surface,
-          borderColor: colors.border 
+          borderColor: colors.border
         }]}>
           <Text style={[styles.title, { color: colors.textPrimary }]}>
             {itemTitle}

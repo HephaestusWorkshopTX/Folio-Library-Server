@@ -27,12 +27,12 @@ import { FlashList } from '@shopify/flash-list';
 
 ## Key Props
 
-| Prop | Purpose |
-|------|---------|
-| `estimatedItemSize` | Required for FlashList to calculate windows |
-| `numColumns` | For grid layouts (use with useGridColumns hook) |
-| `onEndReached` | Pagination/infinite scroll trigger |
-| `keyExtractor` | Unique keys for recycling |
+| Prop                | Purpose                                         |
+| ------------------- | ----------------------------------------------- |
+| `estimatedItemSize` | Required for FlashList to calculate windows     |
+| `numColumns`        | For grid layouts (use with useGridColumns hook) |
+| `onEndReached`      | Pagination/infinite scroll trigger              |
+| `keyExtractor`      | Unique keys for recycling                       |
 
 ## Optimization Checklist
 
@@ -60,8 +60,8 @@ const { numColumns, cardWidth } = useGridColumns();
 <FlashList
   data={series}
   renderItem={({ item }) => (
-    <SeriesCard 
-      series={item} 
+    <SeriesCard
+      series={item}
       cardWidth={cardWidth}
       onPress={() => navigate(item.id)}
     />

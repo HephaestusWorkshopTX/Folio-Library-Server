@@ -10,8 +10,10 @@ Applies to files >500 lines or with complex nested JSX/conditionals.
 
 1. **Analyze file structure first**
    - Run `analyze-file-structure` on the target file — note **export names**
-   - Check project docs: `docs/CODE-MAP.md` (Nutrition Tracker) or `STRUCTURE.md` (export names only)
-   - Ripgrep for the symbol you need to change (see `.agents/rules/navigation.md`)
+   - Check project docs: `docs/CODE-MAP.md` (Nutrition Tracker) or
+     `STRUCTURE.md` (export names only)
+   - Ripgrep for the symbol you need to change (see
+     `.agents/rules/navigation.md`)
 
 2. **Read the full file content**
    - Use `read_file` with offset/limit to view entire file in chunks
@@ -32,17 +34,20 @@ Applies to files >500 lines or with complex nested JSX/conditionals.
 ## Edit Strategy
 
 ### Option A: Surgical Single Edits (Preferred)
+
 - Make ONE change at a time
 - Verify with read_file before next edit
 - Accept that this is slower but safer
 
 ### Option B: Extract Then Edit (For repetitive changes)
+
 - If fixing colors across multiple components:
   1. Extract sub-component to separate file first
   2. Edit the smaller extracted file
   3. Update imports
 
 ### Option C: Pattern-Based Batch (Only if safe)
+
 - Use `multi_edit` ONLY when:
   - All edits are in separate, non-overlapping blocks
   - No edit crosses a JSX boundary
@@ -72,7 +77,7 @@ After ANY edit to large files:
 
 ## Workflow Decision Tree
 
-```
+```text
 File >500 lines OR complex nesting?
 ├── Yes → Read full structure first
 │         └── How many changes needed?
@@ -85,6 +90,7 @@ File >500 lines OR complex nesting?
 ## Post-Edit Rule
 
 Always verify build succeeds before declaring task complete:
+
 - Check for syntax errors
 - Ensure imports resolve
 - Verify no TypeScript errors

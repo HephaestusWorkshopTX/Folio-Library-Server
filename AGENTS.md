@@ -1,7 +1,7 @@
 # Folio Library Server (Frankenstein)
 
-Docker stack for **Kavita**, **Audiobookshelf**, and the **folio-reader**
-Expo web app. Application source: `folio-reader/`.
+Docker stack for **Kavita**, **Audiobookshelf**, and the **folio-reader** Expo
+web app. Application source: `folio-reader/`.
 
 ## Finding code
 
@@ -14,7 +14,8 @@ Expo web app. Application source: `folio-reader/`.
 4. Auto export list: `folio-reader/docs/STRUCTURE_AUTO.md` (compare only; no
    line numbers in new docs).
 
-Mount safety: [.devinFrankenstein/AGENTS.md](../../.devinFrankenstein/AGENTS.md).
+Mount safety:
+[.devinFrankenstein/AGENTS.md](../../.devinFrankenstein/AGENTS.md).
 
 ## Deploy
 

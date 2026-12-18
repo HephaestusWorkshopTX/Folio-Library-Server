@@ -1,8 +1,12 @@
 # Folio Component Structure
 
-> **Deprecated navigation:** Do not use `(line ~NNN)` entries below for new work. Agents and contributors should use **[CODE-MAP.md](./CODE-MAP.md)** (paths + export names) and ripgrep. When updating docs, prefer editing CODE-MAP; migrate STRUCTURE sections to symbol names over time.
+> **Deprecated navigation:** Do not use `(line ~NNN)` entries below for new
+> work. Agents and contributors should use **[CODE-MAP.md](./CODE-MAP.md)**
+> (paths + export names) and ripgrep. When updating docs, prefer editing
+> CODE-MAP; migrate STRUCTURE sections to symbol names over time.
 >
-> **Purpose (legacy):** Human-curated intent. Compare export names against `STRUCTURE_AUTO.md` — not line offsets.
+> **Purpose (legacy):** Human-curated intent. Compare export names against
+> `STRUCTURE_AUTO.md` — not line offsets.
 
 ---
 
@@ -11,27 +15,30 @@ Quick reference for component organization and key code sections.
 ## App Routes
 
 ### app/(tabs)/audiobooks.tsx
+
 Main audiobookshelf library view.
 
 **Helper Components:**
+
 - `FilterRow` (line ~26): Filter chips with gradient label
   - Uses `GradientChip` for items
   - Props: label, items[], selectedId, onSelect
-  
+
 - `FilterRowNoLabel` (line ~95): Filter chips without label
   - Props: items[], selectedId, onSelect, onChipContextMenu?
-  
+
 - `CompactFilterRow` (line ~128): Condensed filter row for 2-column layout
   - Shows only first 5 items + count
-  
+
 - `GradientChip` (line ~177): Gradient-styled chip button
   - Web: Uses CSS gradients with rainbow colors
   - Native: Solid colors with border
   - **Hardcoded colors:** TODO - uses #8B6DB8 and #A85A95 in gradients
-  
+
 - `formatDuration` (line ~263): Utility to format seconds as "Xh Ym"
 
 **Main Component Sections:**
+
 - State management: libraries, genres, authors, tags, collections, filters
 - `useGridColumns` hook: Responsive column calculation
 - Continue Listening section (horizontal scroll)
@@ -39,6 +46,7 @@ Main audiobookshelf library view.
 - Main grid with `AudiobookCard` components
 
 **Imports:**
+
 - `ContinueListeningCard` from `../../components/ContinueListeningCard`
 - `AudiobookCard` from `../../components/AudiobookCard`
 - `TabHeader` from `../../components/TabHeader`
@@ -48,21 +56,25 @@ Main audiobookshelf library view.
 ## Components
 
 ### components/ContinueListeningCard.tsx
+
 Horizontal card for "Continue Listening" section.
 
 **Props:**
+
 - `item`: LibraryItem
 - `onPress`: () => void
-- `onPlay`: () => void  
+- `onPlay`: () => void
 - `isPlaying`: boolean
 
 **Features:**
+
 - Cover image with progress bar overlay
 - Gradient overlay (bottom of cover)
 - Play/pause button
 - Title, author, progress percentage
 
 **Theme Colors Used:**
+
 - `colors.surface` - card background
 - `colors.overlay` - progress bar bg, gradient overlay, play button
 - `colors.accent` - progress fill, play icon
@@ -71,9 +83,11 @@ Horizontal card for "Continue Listening" section.
 ---
 
 ### components/AudiobookCard.tsx
+
 Grid card for audiobook library items.
 
 **Props:**
+
 - `item`: LibraryItem
 - `onPress`: () => void
 - `onPlay`: () => void
@@ -82,6 +96,7 @@ Grid card for audiobook library items.
 - `onContextMenu?`: (itemId, itemTitle, x, y) => void
 
 **Features:**
+
 - Cover image
 - Progress bar (if started but not complete)
 - Play/pause button overlay
@@ -89,6 +104,7 @@ Grid card for audiobook library items.
 - Card ref for context menu positioning
 
 **Theme Colors Used:**
+
 - `colors.surface` - card background
 - `colors.border` - card border
 - `colors.overlay` - progress bar bg, play button
@@ -98,18 +114,21 @@ Grid card for audiobook library items.
 ---
 
 ### components/SeriesCard.tsx
+
 Cards for series/manga display.
 
 **Components:**
+
 - `SeriesCard` (line ~15): Grid card with cover, progress, completion badge
   - Props: series, onPress, onContextMenu?, cardWidth?, style?
   - Features: Format badge, progress bar, completion checkmark
-  
+
 - `SeriesCardLarge` (line ~114): Horizontal card variant
   - Props: series, onPress, onContextMenu?
   - Features: AUDIOBOOK/EBOOK badge, library name, progress bar
 
 **Theme Colors Used:**
+
 - `colors.surface`, `colors.overlay` - backgrounds
 - `colors.accent`, `colors.success` - badges, progress
 - `colors.textPrimary`, `colors.textSecondary`, `colors.textMuted` - text
@@ -122,12 +141,14 @@ Cards for series/manga display.
 ### constants/theme.ts
 
 **Key Exports:**
+
 - `ColorScheme` interface - all theme color definitions
 - `themes` object - Midnight, Amoled, Sepia, Ocean, Forest, Starry, Custom
 - `lightThemes` - Light variants of each theme
 - `getRainbowGradient(colors, angle)` - Generates gradient for chips/tabs
 
 **TODO:**
+
 - `getRainbowGradient` uses hardcoded #8B6DB8 (purple) and #A85A95 (pink)
 - Should derive these from accent color via hue rotation
 
@@ -136,9 +157,11 @@ Cards for series/manga display.
 ## Filter Components
 
 ### components/FilterComponents.tsx
+
 Shared filter UI components.
 
 **Components:**
+
 - `GradientChip` (line ~20): Gradient-styled chip
   - **DUPLICATE:** Also defined in audiobooks.tsx - consider consolidating
 - `FilterRow` (line ~66): Filter with label
@@ -151,6 +174,7 @@ Shared filter UI components.
 ---
 
 ### components/FolioLogo.tsx
+
 Custom themed logo component.
 
 **Props:** size, color, style
@@ -158,6 +182,7 @@ Custom themed logo component.
 ---
 
 ### components/LibrarySelector.tsx
+
 Library dropdown selector for switching between Kavita/Audiobookshelf libraries.
 
 **Props:** onSelect, selectedId, provider?
@@ -165,6 +190,7 @@ Library dropdown selector for switching between Kavita/Audiobookshelf libraries.
 ---
 
 ### components/MarkdownText.tsx
+
 Markdown rendering component for descriptions/metadata.
 
 **Props:** content, style, numberOfLines?
@@ -172,6 +198,7 @@ Markdown rendering component for descriptions/metadata.
 ---
 
 ### components/MiniPlayer.tsx
+
 Bottom mini player bar for audiobook playback.
 
 - Shows current track, play/pause, progress
@@ -180,6 +207,7 @@ Bottom mini player bar for audiobook playback.
 ---
 
 ### components/PWAInstallBanner.tsx
+
 PWA install prompt banner.
 
 - Shows when PWA can be installed
@@ -188,36 +216,15 @@ PWA install prompt banner.
 ---
 
 ### components/ProfileSelector.tsx
+
 User profile switcher for multiple users.
 
 **Props:** onSelectProfile, onAddProfile
 
 ---
 
-### components/SeriesCard.tsx
-Cards for series/manga display.
-
-**Components:**
-- `SeriesCard` (line ~53): Grid card with cover, progress, completion badge
-  - Props: series, onPress, onContextMenu?, cardWidth?, style?
-  - Features: Format badge, progress bar, completion checkmark
-  
-- `SeriesCardLarge` (line ~114): Horizontal card variant
-  - Props: series, onPress, onContextMenu?
-  - Features: AUDIOBOOK/EBOOK badge, library name, progress bar
-
-- `useGridColumns` (line ~21): Hook for responsive grid columns
-  - **NOTE:** audiobooks.tsx defines its own version internally
-
-**Theme Colors Used:**
-- `colors.surface`, `colors.overlay` - backgrounds
-- `colors.accent`, `colors.success` - badges, progress
-- `colors.textPrimary`, `colors.textSecondary`, `colors.textMuted` - text
-- `colors.progressTrack`, `colors.progressBar` - progress indicators
-
----
-
 ### components/StarfieldBackground.tsx
+
 Animated starfield background for "starry" theme.
 
 - Canvas-based animation
@@ -226,6 +233,7 @@ Animated starfield background for "starry" theme.
 ---
 
 ### components/StatsDashboard.tsx
+
 Reading/listening statistics dashboard.
 
 - Shows charts, progress, trends
@@ -236,15 +244,19 @@ Reading/listening statistics dashboard.
 ## Modals
 
 ### components/modals/CoverPickerModal.tsx
+
 Cover image picker with URL/upload options.
 
 ### components/modals/EditMetadataModal.tsx
+
 Metadata editing form for series/items.
 
 ### components/modals/MetadataSearchModal.tsx
+
 Search external providers (Google Books, Audible, OpenLibrary) for metadata.
 
 ### components/modals/modalStyles.ts
+
 Shared modal styling utilities.
 
 - `makeStyles(colors)` - Creates consistent modal styles
@@ -254,24 +266,28 @@ Shared modal styling utilities.
 ## Contexts
 
 ### contexts/AudioPlayerContext.tsx
+
 Global audio player state management.
 
 - `AudioPlayerProvider`: Wraps app with player state
 - `useAudioPlayer()`: Hook to access player controls
 
 ### contexts/AuthContext.tsx
+
 Authentication state for Kavita/Audiobookshelf.
 
 - `AuthProvider`: Manages login sessions
 - `useAuth()`: Hook for auth state and login/logout
 
 ### contexts/ProfileContext.tsx
+
 User profile management.
 
 - `ProfileProvider`: Profile state and persistence
 - `useProfile()`: Hook for current profile, switching, creation
 
 ### contexts/ThemeContext.tsx
+
 Theme state and switching.
 
 - `ThemeProvider`: Theme state and persistence
@@ -282,16 +298,19 @@ Theme state and switching.
 ## Hooks
 
 ### hooks/useLibraryItem.ts
+
 Fetch library item details by ID.
 
 - `useLibraryItem(id, type)`: Returns item data, loading state
 
 ### hooks/usePWAInstall.ts
+
 PWA install prompt detection.
 
 - `usePWAInstall()`: Returns install prompt event, install function
 
 ### hooks/useSeriesContextMenu.ts
+
 Series context menu state management.
 
 - `useSeriesContextMenu()`: Returns menu state, show/hide functions
@@ -301,32 +320,38 @@ Series context menu state management.
 ## Services
 
 ### services/AudibleSearchProvider.ts
+
 Audible metadata search.
 
 - `audibleSearchProvider.search(query)`
 
 ### services/audiobookshelfAPI.ts
+
 Audiobookshelf API client.
 
 - `absAPI`: Singleton instance
 - Methods: login, libraries, items, progress, playback
 
 ### services/AudiobookshelfProvider.ts
+
 Audiobookshelf data provider implementation.
 
 - `audiobookshelfProvider`: LibraryProvider implementation
 
 ### services/backup.ts
+
 Backup/export utilities.
 
 - `downloadBackupFile(content, filename)`
 
 ### services/GoogleBooksSearchProvider.ts
+
 Google Books metadata search.
 
 - `googleBooksSearchProvider.search(query)`
 
 ### services/kavitaAPI.ts
+
 Kavita API client and utilities.
 
 - `kavitaAPI`: Singleton instance
@@ -334,49 +359,62 @@ Kavita API client and utilities.
 - `chapterEffectiveFormat(chapter)`: Determine format
 
 ### services/KavitaProvider.ts
+
 Kavita data provider implementation.
 
 - `kavitaProvider`: LibraryProvider implementation
 
 ### services/LibraryFactory.ts
+
 Provider factory for switching between Kavita/Audiobookshelf.
 
 ### services/LibraryProvider.ts
+
 Base interface for library providers.
 
 ### services/OpenLibrarySearchProvider.ts
+
 OpenLibrary metadata search.
 
 - `openLibrarySearchProvider.search(query)`
 
 ### services/serverDiscovery.ts
+
 Server discovery utilities.
 
 - `getLikelySubnet()`: Returns probable local subnets
 
 ### services/stats.ts
+
 Statistics calculation and formatting.
 
 - `formatDuration(minutes)`: Format as "Xh Ym"
 - `getDayName(day)`, `getMonthName(month)`: Date helpers
 
 ### services/libraryResync.ts & hooks/useLibraryResync.ts
+
 Server-side library rescan trigger for Kavita and Audiobookshelf.
 
-- `resyncLibraries(target, opts)`: Runs configured Kavita and/or ABS library scans via `Promise.allSettled` and summarizes partial/full outcomes
-- `formatResyncError(err)`: Translates HTTP 401/403 and network failures into concise user messages
-- `useLibraryResync(target, opts)`: Hook managing pending state, double-tap guard, toast notification, and delayed view refresh for `TabHeader` resync buttons
+- `resyncLibraries(target, opts)`: Runs configured Kavita and/or ABS library
+  scans via `Promise.allSettled` and summarizes partial/full outcomes
+- `formatResyncError(err)`: Translates HTTP 401/403 and network failures into
+  concise user messages
+- `useLibraryResync(target, opts)`: Hook managing pending state, double-tap
+  guard, toast notification, and delayed view refresh for `TabHeader` resync
+  buttons
 
 ---
 
 ## App Routes (Additional)
 
 ### app/(tabs)/audiobook/[id].tsx
+
 Individual audiobook detail page.
 
 - `SeekBar`: Custom audio position scrubber with chapter markers
 
 ### app/(tabs)/series/[id].tsx
+
 Series detail page with volumes/chapters.
 
 - `flatChapters(volumes)`: Flattens volume structure to chapter list
@@ -387,12 +425,12 @@ Series detail page with volumes/chapters.
 
 ### Resolved ✅
 
-| Component | Location 1 | Location 2 | Resolution |
-|-----------|-----------|-----------|--------|
-| GradientChip | audiobooks.tsx | FilterComponents.tsx | Consolidated to FilterComponents ✅ |
-| FilterRow | audiobooks.tsx | FilterComponents.tsx | Consolidated to FilterComponents ✅ |
-| FilterRowNoLabel | audiobooks.tsx | FilterComponents.tsx | Consolidated to FilterComponents ✅ |
-| useGridColumns | SeriesCard.tsx | audiobooks.tsx | Extracted to `hooks/useGridColumns.ts` ✅ |
+| Component        | Location 1     | Location 2           | Resolution                                |
+| ---------------- | -------------- | -------------------- | ----------------------------------------- |
+| GradientChip     | audiobooks.tsx | FilterComponents.tsx | Consolidated to FilterComponents ✅       |
+| FilterRow        | audiobooks.tsx | FilterComponents.tsx | Consolidated to FilterComponents ✅       |
+| FilterRowNoLabel | audiobooks.tsx | FilterComponents.tsx | Consolidated to FilterComponents ✅       |
+| useGridColumns   | SeriesCard.tsx | audiobooks.tsx       | Extracted to `hooks/useGridColumns.ts` ✅ |
 
 ### Current (as of last update)
 
@@ -403,13 +441,17 @@ None - all identified duplicates have been consolidated.
 ## Build Notes
 
 ### Generated Structure
+
 Run this to auto-extract component signatures:
+
 ```bash
 grep -rn "^export function\|^function\|^export const.*=.*(" app/ components/ --include="*.tsx" --include="*.ts" | head -50
 ```
 
 ### Manual Updates Required
+
 When adding new components, update this file with:
+
 1. File path
 2. Component names and line numbers
 3. Key props

@@ -2,11 +2,9 @@ import { getCoverToken } from './coverVersion';
 import { stripDataUrlPrefix } from './coverImage';
 import { withEditLocks, withSeriesEditLocks, preUnlockFlags } from './kavitaMetadataLocks';
 import axios, { AxiosInstance } from 'axios';
-import { Platform } from 'react-native';
-import { KAVITA_ENDPOINTS, tryEndpoints } from '../config/kavitaEndpoints';
-import { storage } from './storage';
+import { KAVITA_ENDPOINTS } from '../config/kavitaEndpoints';
 import { PROXY_PATH, isProxied, extractTargetUrl, proxyUrl } from '@/config/proxy';
-import { credentials, STORAGE_KEYS } from '@/config/credentials';
+import { credentials } from '@/config/credentials';
 
 // ─── Types & Interfaces ─────────────────────────────────────────────────────
 
@@ -643,7 +641,7 @@ class KavitaAPI {
         this.serverVersion = version;
         console.log('[KavitaAPI] Detected server version from headers:', version);
       }
-    } catch (e) {
+    } catch {
       console.log('[KavitaAPI] Could not detect version from headers, will use endpoint detection');
     }
   }
@@ -952,12 +950,12 @@ class KavitaAPI {
               }
               break; // Found this library, move to next ID
             }
-          } catch (error: any) {
+          } catch {
             // Library might not exist, try next endpoint
             continue;
           }
         }
-      } catch (error: any) {
+      } catch {
         // Library doesn't exist, continue
         continue;
       }

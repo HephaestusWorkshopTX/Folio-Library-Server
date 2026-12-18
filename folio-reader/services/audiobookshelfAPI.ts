@@ -1,10 +1,8 @@
 import { getCoverToken } from './coverVersion';
 import { absMetadataParam } from './absMetadataParam';
 import axios, { AxiosInstance } from 'axios';
-import { Platform } from 'react-native';
-import { storage } from './storage';
 import { PROXY_PATH, isProxied, extractTargetUrl } from '@/config/proxy';
-import { credentials, STORAGE_KEYS } from '@/config/credentials';
+import { credentials } from '@/config/credentials';
 
 /**
  * Audiobookshelf API Service
@@ -666,7 +664,7 @@ class AudiobookshelfAPI {
       const batchPayload = [{ id: itemId, mediaPayload }];
       await this.client.post('/api/items/batch/update', batchPayload);
       return;
-    } catch (e) {
+    } catch {
       // Final fallback for very old versions or misaligned proxy
       try {
         const legacyBody = { updates: [{ id: itemId, ...mediaPayload }] };

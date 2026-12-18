@@ -11,14 +11,12 @@ import {
 import { alert } from '@/services/feedback';
 import { LibraryFactory } from '@/services/LibraryFactory';
 import { 
-  LibraryProvider, 
   LibrarySeriesDetail, 
   LibraryGenre, 
   LibraryTag, 
   LibraryCollection 
 } from '@/services/LibraryProvider';
 import { useTheme } from '@/contexts/ThemeContext';
-import { Typography, Spacing } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { makeStyles } from './modalStyles';
 
@@ -167,14 +165,14 @@ export function EditMetadataModal({
         })
       );
 
-      await Promise.all([
-        ...allCollections.map(async (c) => {
+      await Promise.all(
+        allCollections.map(async (c) => {
           const wasIn = originalInColls.has(c.id);
           const shouldBeIn = collectionsWithSeries.has(c.id);
           if (!wasIn && shouldBeIn) await provider.addSeriesToCollection(c.id, seriesId);
           if (wasIn && !shouldBeIn) await provider.removeSeriesFromCollection(c.id, seriesId);
         })
-      ]);
+      );
 
       onSaved();
       onClose();

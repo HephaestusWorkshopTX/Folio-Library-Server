@@ -13,7 +13,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { kavitaAPI, ChapterInfo } from '../../services/kavitaAPI';
 import { goBack } from '../../services/navigation';
 import { useTheme } from '../../contexts/ThemeContext';
-import { Typography, Spacing, Radius, ColorScheme } from '../../constants/theme';
+import { Typography, Spacing, ColorScheme } from '../../constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function PDFReaderScreen() {
@@ -24,9 +24,9 @@ export default function PDFReaderScreen() {
   const chapterId = Number(params.chapterId);
 
   // 1. Create a state to hold the "suitcase" (ChapterInfo)
-  const [chapterInfo, setChapterInfo] = useState<ChapterInfo | null>(null);
-  const [currentPage, setCurrentPage] = useState(0);
-  const [totalPages, setTotalPages] = useState(0);
+  const [_chapterInfo, setChapterInfo] = useState<ChapterInfo | null>(null);
+  const [_currentPage, setCurrentPage] = useState(0);
+  const [_totalPages, setTotalPages] = useState(0);
 
   // Loading state definition
   const [loading, setLoading] = useState(true);
@@ -48,13 +48,6 @@ export default function PDFReaderScreen() {
       }
     })();
   }, [chapterId]);
-
-  function goToPage(page: number) {
-    setCurrentPage(page);
-    if (chapterInfo) {
-      kavitaAPI.saveReadingProgress(chapterInfo, page);
-    }
-  }
 
   // For native, kavitaAPI.getPdfReaderUrl returns the raw PDF endpoint
   const pdfReaderUrl = kavitaAPI.getPdfReaderUrl(chapterId);

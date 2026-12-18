@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   StatusBar,
-  Platform,
 } from 'react-native';
 import { WebView } from 'react-native-web-webview';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -59,9 +58,6 @@ export default function ImageReaderScreen() {
 
   // Convert to numbers for the API calls
   const chapterId = Number(params.chapterId);
-  const seriesId = Number(params.seriesId);
-  const volumeId = Number(params.volumeId);
-  const libraryId = Number(params.libraryId);
   const format = Number(params.format || 1); // Default to CBZ (format 1) if not specified
 
   const [chapterInfo, setChapterInfo] = useState<ChapterInfo | null>(null);
@@ -105,7 +101,7 @@ export default function ImageReaderScreen() {
   };
 
   // Memoize URL building to prevent rebuilding on every render
-  const { chapterInfoUrl, imageBaseUrl, apiKey } = useMemo(() => {
+  const { chapterInfoUrl, imageBaseUrl } = useMemo(() => {
     // In proxy mode serverUrl is '' but proxyOrigin handles routing; only bail if proxy isn't set
     if (!proxyOrigin) {
       return { chapterInfoUrl: '', imageBaseUrl: '', apiKey: '' };

@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState, ReactNode } from
 import { Platform } from 'react-native';
 import { storage } from '../services/storage';
 import {
-  themes, fontFamilies, defaultCustomTheme, resolveTheme,
+  themes, fontFamilies, resolveTheme,
   type ThemeName, type ThemeMode, type FontName, type ColorScheme, type CustomFont,
 } from '../constants/theme';
 

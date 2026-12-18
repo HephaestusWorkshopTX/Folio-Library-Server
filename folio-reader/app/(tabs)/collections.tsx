@@ -19,13 +19,11 @@ import { useGridColumns } from '../../hooks/useGridColumns';
 import SeriesContextMenu from '../../components/SeriesContextMenu';
 import { useSeriesContextMenu } from '../../hooks/useSeriesContextMenu';
 import { useAuth } from '../../contexts/AuthContext';
-import { useTheme } from '../../contexts/ThemeContext';
 import { Colors, Typography, Spacing, Radius } from '../../constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function CollectionsScreen() {
   const router = useRouter();
-  const { colors } = useTheme();
   const { serverType } = useAuth();
   const { numColumns, cardWidth } = useGridColumns();
   const { ctx: ctxMenu, openMenu, closeMenu, openDetail } = useSeriesContextMenu();

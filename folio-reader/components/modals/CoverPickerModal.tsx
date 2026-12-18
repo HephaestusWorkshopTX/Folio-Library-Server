@@ -15,7 +15,7 @@ import { LibraryFactory } from '@/services/LibraryFactory';
 import { SearchFactory } from '@/services/SearchFactory';
 import { SearchMetadataResult } from '@/services/SearchProvider';
 import { useTheme } from '@/contexts/ThemeContext';
-import { Typography, Spacing, Radius } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { makeStyles } from './modalStyles';
 import { bumpCoverVersion } from '@/services/coverVersion';
@@ -40,7 +40,7 @@ export function CoverPickerModal({
   visible, 
   seriesId, 
   seriesName, 
-  authorName, 
+  authorName: _authorName, 
   providerType,
   onClose, 
   onSaved 
@@ -85,7 +85,7 @@ export function CoverPickerModal({
           setError('Permission to access media library is required.');
           return;
         }
-      } catch (permError) {
+      } catch {
         // Permission request may fail on web - continue anyway
       }
 

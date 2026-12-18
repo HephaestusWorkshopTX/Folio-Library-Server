@@ -1,7 +1,7 @@
 import { Tabs, usePathname, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../contexts/ThemeContext';
-import { getRainbowGradient, getButtonGradientStops } from '../../constants/theme';
+import { getButtonGradientStops } from '../../constants/theme';
 import { View, Platform } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSharedValue } from 'react-native-reanimated';

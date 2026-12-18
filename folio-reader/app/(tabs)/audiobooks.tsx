@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import {
-  View, Text, StyleSheet, FlatList, Image, TouchableOpacity,
-  ActivityIndicator, RefreshControl, DeviceEventEmitter, Platform, ScrollView, useWindowDimensions
+  View, Text, StyleSheet, FlatList, TouchableOpacity,
+  ActivityIndicator, RefreshControl, DeviceEventEmitter, Platform, ScrollView
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -27,14 +27,6 @@ import ABSBulkEditModal from '../../components/ABSBulkEditModal';
 interface FilterItem {
   id: string;
   title: string;
-}
-
-function formatDuration(seconds: number): string {
-  if (!seconds) return '';
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  if (h > 0) return `${h}h ${m}m`;
-  return `${m}m`;
 }
 
 export default function AudiobooksScreen() {
@@ -68,7 +60,7 @@ export default function AudiobooksScreen() {
   const [selectedCollectionIds, setSelectedCollectionIds] = useState<string[]>([]);
   const [collectionItems, setCollectionItems] = useState<Set<string>>(new Set());
   const [openChipRow, setOpenChipRow] = useState<'genre' | 'tag' | null>(null);
-  const [showContinueListening, setShowContinueListening] = useState(true);
+  const [_showContinueListening, setShowContinueListening] = useState(true);
   const [continueSectionMinimized, setContinueSectionMinimized] = useState(false);
 
   // Search + multi-select state

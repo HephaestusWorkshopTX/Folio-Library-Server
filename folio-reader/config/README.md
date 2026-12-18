@@ -2,9 +2,11 @@
 
 ## Overview
 
-All credentials and configuration for the Folio app are now centralized in `/config/credentials.ts`.
+All credentials and configuration for the Folio app are now centralized in
+`/config/credentials.ts`.
 
 This provides:
+
 - **Single source of truth** for all storage keys
 - **Environment variable support** for deployed/production builds
 - **Local storage** for development and multi-profile use cases
@@ -40,17 +42,18 @@ await credentials.googleBooks.setApiKey('new-key');
 
 ## Environment Variables
 
-These environment variables are checked first, before falling back to local storage:
+These environment variables are checked first, before falling back to local
+storage:
 
-| Service | Variable | Purpose |
-|---------|----------|---------|
-| Kavita | `EXPO_PUBLIC_KAVITA_URL` | Server URL |
-| Kavita | `EXPO_PUBLIC_KAVITA_API_KEY` | API key |
-| ABS | `EXPO_PUBLIC_ABS_URL` | Server URL |
-| ABS | `EXPO_PUBLIC_ABS_TOKEN` | API key/token |
-| ABS | `EXPO_PUBLIC_ABS_USERNAME` | JWT username |
-| ABS | `EXPO_PUBLIC_ABS_PASSWORD` | JWT password |
-| Google Books | `EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY` | API key |
+| Service      | Variable                           | Purpose       |
+| ------------ | ---------------------------------- | ------------- |
+| Kavita       | `EXPO_PUBLIC_KAVITA_URL`           | Server URL    |
+| Kavita       | `EXPO_PUBLIC_KAVITA_API_KEY`       | API key       |
+| ABS          | `EXPO_PUBLIC_ABS_URL`              | Server URL    |
+| ABS          | `EXPO_PUBLIC_ABS_TOKEN`            | API key/token |
+| ABS          | `EXPO_PUBLIC_ABS_USERNAME`         | JWT username  |
+| ABS          | `EXPO_PUBLIC_ABS_PASSWORD`         | JWT password  |
+| Google Books | `EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY` | API key       |
 
 ## Migration Guide
 
@@ -151,7 +154,7 @@ export const credentials = {
   ...existing namespaces...
   newService: {
     async getServerUrl(): Promise<string | null> {
-      return getEnv(ENV_VARS.NEW_SERVICE.URL) || 
+      return getEnv(ENV_VARS.NEW_SERVICE.URL) ||
              await storage.getItem(STORAGE_KEYS.NEW_SERVICE.SERVER_URL);
     },
     async setServerUrl(url: string): Promise<void> {

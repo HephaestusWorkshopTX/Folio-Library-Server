@@ -94,7 +94,7 @@ function generateHarmoniousColors(accent: string, secondary: string): string[] {
   ];
 }
 
-function generateNebula(count: number, accent: string, secondary: string, background: string): NebulaCloud[] {
+function generateNebula(count: number, accent: string, secondary: string, _background: string): NebulaCloud[] {
   const colors = generateHarmoniousColors(accent, secondary);
   const randomRadius = () => {
     const r1 = 50 + Math.random() * 30;

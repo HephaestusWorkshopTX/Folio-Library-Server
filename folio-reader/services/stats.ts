@@ -135,8 +135,8 @@ export async function saveGoals(goals: ReadingGoals): Promise<void> {
 // Start a new reading session
 export async function startReadingSession(
   bookId: string,
-  bookTitle: string,
-  format: ReadingFormat
+  _bookTitle: string,
+  _format: ReadingFormat
 ): Promise<string> {
   const stats = await loadStats();
   
@@ -290,9 +290,7 @@ export async function calculateAggregatedStats(): Promise<AggregatedStats> {
   let longestStreak = 0;
   let tempStreak = 0;
   let lastDate: Date | null = null;
-  
   const today = new Date();
-  const todayKey = `${today.getFullYear()}-${today.getMonth()}-${today.getDate()}`;
   
   for (const dayKey of sortedDays) {
     const [year, month, date] = dayKey.split('-').map(Number);
@@ -412,7 +410,6 @@ function calculatePersonality(inputs: PersonalityInputs): ReaderPersonalityResul
   const completionRate = totalBooksStarted > 0 ? totalBooksFinished / totalBooksStarted : 0;
   const totalFormatTime = ebookTimeMinutes + audiobookTimeMinutes + bothTimeMinutes;
   const audiobookRatio = totalFormatTime > 0 ? (audiobookTimeMinutes + bothTimeMinutes) / totalFormatTime : 0;
-  const ebookRatio = totalFormatTime > 0 ? (ebookTimeMinutes + bothTimeMinutes) / totalFormatTime : 0;
   
   // Time of day analysis
   const morningMinutes = byHourOfDay.slice(5, 12).reduce((sum, h) => sum + h.totalMinutes, 0);

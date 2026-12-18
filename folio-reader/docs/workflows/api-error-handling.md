@@ -5,6 +5,7 @@ Consistent patterns for handling API errors, retries, and offline states.
 ## Common Error Scenarios
 
 ### 1. Network Errors (No Connection)
+
 ```typescript
 // Check before API call
 try {
@@ -20,6 +21,7 @@ try {
 ```
 
 ### 2. Authentication Errors (401/403)
+
 ```typescript
 catch (error) {
   if (error.response?.status === 401) {
@@ -33,6 +35,7 @@ catch (error) {
 ```
 
 ### 3. Retry Logic with Backoff
+
 ```typescript
 async function fetchWithRetry<T>(
   fn: () => Promise<T>,
@@ -55,6 +58,7 @@ async function fetchWithRetry<T>(
 ```
 
 ### 4. Error State UI Pattern
+
 ```typescript
 // In component render
 {networkError ? (
@@ -103,7 +107,7 @@ const [data, setData] = useState(null);
 const loadData = async () => {
   setLoading(true);
   setError(null); // Clear previous error
-  
+
   try {
     const result = await fetchWithRetry(() => api.getData());
     setData(result);

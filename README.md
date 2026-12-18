@@ -8,18 +8,20 @@ self-hosted media libraries:
 
 ## Features
 
-- 📚 **Dual Server Support** — Connect to both Kavita and Audiobookshelf simultaneously
-- 📖 **EPUB Reader** — epub.js-powered with themes, swipe navigation,
-  and progress sync
+- 📚 **Dual Server Support** — Connect to both Kavita and Audiobookshelf
+  simultaneously
+- 📖 **EPUB Reader** — epub.js-powered with themes, swipe navigation, and
+  progress sync
 - 📄 **PDF Reader** — PDF.js with smooth scrolling and inline rendering
-- 🎧 **Audiobook Player** — Full-featured player with chapters,
-  bookmarks, and playback speed
+- 🎧 **Audiobook Player** — Full-featured player with chapters, bookmarks, and
+  playback speed
 - 🔍 **Search** — Full-text search across both servers
 - 📊 **Reading Progress** — Sync progress back to your servers in real-time
-- 🔗 **Series Matching** — Link audiobooks to their ebook series for quick switching
+- 🔗 **Series Matching** — Link audiobooks to their ebook series for quick
+  switching
 - 🔐 **Secure Auth** — API keys stored in device's secure enclave
-- 🐳 **Docker Deployment** — Single container with built-in proxy for
-  CORS-free access
+- 🐳 **Docker Deployment** — Single container with built-in proxy for CORS-free
+  access
 
 ## Theming
 
@@ -46,8 +48,8 @@ git clone https://github.com/HephaestusWorkshopTX/Folio-Library-Server.git
 cd Folio-Library-Server
 ```
 
-Create a `.env` file with your server URLs (optional - can also be
-configured in UI):
+Create a `.env` file with your server URLs (optional - can also be configured in
+UI):
 
 ```bash
 EXPO_PUBLIC_KAVITA_URL=http://your-kavita-ip:8050
@@ -66,10 +68,10 @@ Access at `http://localhost:3000` (or your server IP)
 
 Open Settings and configure:
 
-- **Kavita**: Server URL + API Key (from Kavita → User Settings →
-  Security → API Key)
-- **Audiobookshelf**: Server URL + API Token (from ABS Settings →
-  Users → Your User → API Token)
+- **Kavita**: Server URL + API Key (from Kavita → User Settings → Security → API
+  Key)
+- **Audiobookshelf**: Server URL + API Token (from ABS Settings → Users → Your
+  User → API Token)
 
 ---
 
@@ -119,10 +121,9 @@ Folio-Library-Server/
 
 ### Proxy Server
 
-Folio includes a built-in Node.js proxy server (`server.js`) that handles
-CORS and authentication headers when communicating with your self-hosted
-servers. This eliminates the need to configure CORS on Kavita or ABS
-directly.
+Folio includes a built-in Node.js proxy server (`server.js`) that handles CORS
+and authentication headers when communicating with your self-hosted servers.
+This eliminates the need to configure CORS on Kavita or ABS directly.
 
 The proxy:
 
@@ -133,8 +134,8 @@ The proxy:
 
 ### Auto-Deploy
 
-A systemd timer on the server checks GitHub every 5 minutes. When `main`
-has moved, it fast-forwards the checkout and rebuilds the `folio` and
+A systemd timer on the server checks GitHub every 5 minutes. When `main` has
+moved, it fast-forwards the checkout and rebuilds the `folio` and
 `webhook-server` containers. Nothing is exposed to the internet.
 
 One-time install on the server, from the stack checkout:
@@ -148,13 +149,13 @@ sudo systemctl start folio-autodeploy    # deploy now instead of waiting
 
 `deploy/folio-autodeploy.sh` fetches over public HTTPS, so no SSH keys are
 needed, and runs git as the checkout's owner. It skips the deploy if the
-checkout is on another branch, has uncommitted changes to tracked files,
-or has local commits. A failed build is retried on the next run.
+checkout is on another branch, has uncommitted changes to tracked files, or has
+local commits. A failed build is retried on the next run.
 
 ### Cloud Sync (Optional)
 
-The webhook server (`webhook-server` in `docker-compose.yml`) syncs
-profiles and settings across devices.
+The webhook server (`webhook-server` in `docker-compose.yml`) syncs profiles and
+settings across devices.
 
 #### Setup
 
@@ -169,13 +170,13 @@ profiles and settings across devices.
    ```bash
    # This is the password for your cloud sync server
    DEPLOY_SECRET=your-secure-secret-here-change-me
-   
+
    # Optional: Auto-discovery URL for mobile apps
    PUBLIC_SERVER_URL=http://YOUR_SERVER_IP:9000
    ```
 
-**Security note:** The `.env` file is in `.gitignore` and will not be
-committed. Keep your secrets private!
+**Security note:** The `.env` file is in `.gitignore` and will not be committed.
+Keep your secrets private!
 
 #### Profile Cloud Sync
 
@@ -194,40 +195,39 @@ Sync profiles (and their settings) across all devices:
 - Last sync time shown in Settings
 - Manual "Sync Now" button available
 
-**Offline Support:**
-The app functions fully when the sync server is unreachable. Changes are
-stored locally and will sync automatically when connection is restored.
-The app never blocks on sync operations — everything happens in the
-background.
+**Offline Support:** The app functions fully when the sync server is
+unreachable. Changes are stored locally and will sync automatically when
+connection is restored. The app never blocks on sync operations — everything
+happens in the background.
 
 ### Kavita API
 
 Uses the **Kavita Plugin API** for authentication.
 
-| Endpoint | Purpose |
-| --- | --- |
+| Endpoint                       | Purpose                    |
+| ------------------------------ | -------------------------- |
 | `GET /api/Plugin/authenticate` | Get JWT token from API key |
-| `GET /api/Library` | List all libraries |
-| `POST /api/Series/all` | Paginated series list |
-| `GET /api/Series/{id}` | Series metadata |
-| `GET /api/Series/volumes` | Volumes + chapters |
-| `POST /api/Reader/progress` | Save reading progress |
-| `GET /api/Reader/pdf` | Stream PDF file |
-| `GET /api/Reader/epub` | Stream EPUB file |
-| `GET /api/Search/search` | Full-text search |
+| `GET /api/Library`             | List all libraries         |
+| `POST /api/Series/all`         | Paginated series list      |
+| `GET /api/Series/{id}`         | Series metadata            |
+| `GET /api/Series/volumes`      | Volumes + chapters         |
+| `POST /api/Reader/progress`    | Save reading progress      |
+| `GET /api/Reader/pdf`          | Stream PDF file            |
+| `GET /api/Reader/epub`         | Stream EPUB file           |
+| `GET /api/Search/search`       | Full-text search           |
 
 ### Audiobookshelf API
 
 Uses Bearer token authentication with API tokens.
 
-| Endpoint | Purpose |
-| --- | --- |
-| `GET /api/libraries` | List all libraries |
-| `GET /api/libraries/{id}/items` | Library items |
-| `GET /api/items/{id}` | Item details |
+| Endpoint                               | Purpose                |
+| -------------------------------------- | ---------------------- |
+| `GET /api/libraries`                   | List all libraries     |
+| `GET /api/libraries/{id}/items`        | Library items          |
+| `GET /api/items/{id}`                  | Item details           |
 | `GET /api/items/{id}/playback-session` | Start playback session |
-| `POST /api/session/{id}/sync` | Sync progress |
-| `GET /api/collections` | User collections |
+| `POST /api/session/{id}/sync`          | Sync progress          |
+| `GET /api/collections`                 | User collections       |
 
 ---
 
@@ -281,14 +281,13 @@ Uses Bearer token authentication with API tokens.
 
 ## Where to Buy DRM-Free Books
 
-We recommend purchasing your books from these sources to support local
-bookshops while getting DRM-free files that work with your self-hosted
-libraries:
+We recommend purchasing your books from these sources to support local bookshops
+while getting DRM-free files that work with your self-hosted libraries:
 
-- **[Libro.fm](https://libro.fm)** — DRM-free audiobooks that support
-  your local independent bookstore
-- **[Bookshop.org](https://bookshop.org)** — DRM-free ebooks and
-  physical books that benefit local bookshops
+- **[Libro.fm](https://libro.fm)** — DRM-free audiobooks that support your local
+  independent bookstore
+- **[Bookshop.org](https://bookshop.org)** — DRM-free ebooks and physical books
+  that benefit local bookshops
 
 Both services provide files you can directly add to your Kavita and
 Audiobookshelf libraries.

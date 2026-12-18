@@ -149,11 +149,6 @@ function getEnvMulti(...keys: string[]): string | undefined {
   return undefined;
 }
 
-function getEnvBool(key: string): boolean {
-  const val = getEnvMulti(key);
-  return val === 'true' || val === '1';
-}
-
 /**
  * Extract server hostname from PUBLIC_SERVER_URL for constructing media server URLs.
  * Falls back to 'localhost' if no PUBLIC_SERVER_URL is configured.

@@ -7,16 +7,11 @@ import { ThemeProvider } from '../contexts/ThemeContext';
 import { ProfileProvider, useProfile } from '../contexts/ProfileContext';
 import { View, ActivityIndicator, Platform } from 'react-native';
 import { Colors } from '../constants/theme';
-import { useTheme } from '../contexts/ThemeContext';
-import { PWAInstallBanner } from '../components/PWAInstallBanner';
 import { MiniPlayer } from '../components/MiniPlayer';
 import FeedbackHost from '../components/FeedbackHost';
 import { StarfieldBackground } from '../components/StarfieldBackground';
-import { kavitaAPI } from '../services/kavitaAPI';
-import { absAPI } from '../services/audiobookshelfAPI';
 import { useState, useEffect } from 'react';
 import { useRouter, useSegments } from 'expo-router';
-import { storage } from '../services/storage';
 
 export default function RootLayout() {
   // 1. STATES MUST BE INSIDE THE COMPONENT
@@ -94,7 +89,6 @@ export default function RootLayout() {
 function RootLayoutNav() {
   const { isAuthenticated, isLoading } = useAuth();
   const { activeProfile } = useProfile();
-  const { colors } = useTheme();
   const segments = useSegments();
   const router = useRouter();
 

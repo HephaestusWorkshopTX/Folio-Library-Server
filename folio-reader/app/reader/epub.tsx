@@ -293,7 +293,6 @@ function buildPageHtml(rawHtml: string, { serverUrl, chapterId, apiKey, fontFami
 export default function EpubReaderScreen() {
   const { colors, fontFamily, activeCustomFontId, customFonts } = useTheme();
   const styles = makeStyles(colors);
-  const Colors = colors;
   const params = useLocalSearchParams<{ chapterId: string; title: string; seriesId?: string; page?: string }>();
   const chapterId = Number(params.chapterId);
   const router = useRouter();

@@ -253,7 +253,7 @@ interface FilterTabProps {
   showTopBorder?: boolean;
 }
 
-export function FilterTab({ label, active, onPress, isFirst, isLast, showTopBorder = true }: FilterTabProps) {
+export function FilterTab({ label, active, onPress, isFirst, isLast, showTopBorder: _showTopBorder = true }: FilterTabProps) {
   const { colors } = useTheme();
 
   return (

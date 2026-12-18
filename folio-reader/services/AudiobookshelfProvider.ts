@@ -5,7 +5,6 @@ import {
   LibraryGenre, 
   LibraryTag, 
   LibraryCollection,
-  LibraryVolume,
   LibraryItem,
   LibraryMediaType,
   LibraryItemParams,

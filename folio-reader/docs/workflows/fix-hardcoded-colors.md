@@ -11,15 +11,15 @@ Systematic approach to replacing hardcoded colors with theme colors.
 
 ## Color Mapping Reference
 
-| Hardcoded Value | Theme Equivalent | Usage |
-|-----------------|------------------|-------|
-| `#1e2132` | `colors.surface` | Card backgrounds |
-| `#1a1a2e` | `colors.textOnAccent` | Text on accent buttons |
-| `#F5E6D3` | `colors.textOnAccent` | Selected chip text/border |
-| `rgba(10, 12, 25, 0.85)` | `colors.overlay` | Overlays, scrims |
-| `rgba(0, 0, 0, 0.4)` | `colors.overlay` | Progress bar backgrounds |
-| `rgba(255, 255, 255, 0.08)` | `colors.border` | Subtle borders |
-| `#8B6DB8`, `#A85A95` | `getRainbowGradient()` | Rainbow gradients only |
+| Hardcoded Value             | Theme Equivalent       | Usage                     |
+| --------------------------- | ---------------------- | ------------------------- |
+| `#1e2132`                   | `colors.surface`       | Card backgrounds          |
+| `#1a1a2e`                   | `colors.textOnAccent`  | Text on accent buttons    |
+| `#F5E6D3`                   | `colors.textOnAccent`  | Selected chip text/border |
+| `rgba(10, 12, 25, 0.85)`    | `colors.overlay`       | Overlays, scrims          |
+| `rgba(0, 0, 0, 0.4)`        | `colors.overlay`       | Progress bar backgrounds  |
+| `rgba(255, 255, 255, 0.08)` | `colors.border`        | Subtle borders            |
+| `#8B6DB8`, `#A85A95`        | `getRainbowGradient()` | Rainbow gradients only    |
 
 ## Steps
 

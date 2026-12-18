@@ -27,8 +27,8 @@ export function MyModal({ visible, onClose, title, children }: Props) {
       animationType="fade"
       onRequestClose={onClose}
     >
-      <TouchableOpacity 
-        style={styles.overlay} 
+      <TouchableOpacity
+        style={styles.overlay}
         onPress={onClose}
         activeOpacity={1}
       >

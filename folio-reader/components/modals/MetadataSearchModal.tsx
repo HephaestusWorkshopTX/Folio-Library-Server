@@ -15,7 +15,7 @@ import { prepareCoverForUpload } from '@/services/coverImage';
 import { SearchFactory } from '@/services/SearchFactory';
 import { SearchMetadataResult } from '@/services/SearchProvider';
 import { useTheme } from '@/contexts/ThemeContext';
-import { Typography, Spacing } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { makeStyles } from './modalStyles';
 
@@ -123,7 +123,7 @@ export function MetadataSearchModal({
         if (warnings.length === 0) setError('No results found. Try a different title.');
         else setError('Search failed at all sources.');
       }
-    } catch (e) {
+    } catch {
       setError('An unexpected error occurred during search.');
     } finally {
       setSearching(false);

@@ -57,7 +57,7 @@ export default function GenreTagContextMenu({
   const { width, height } = useWindowDimensions();
   const { colors } = useTheme();
   const [mode, setMode] = useState<'menu' | 'add-select' | 'rename' | 'working' | 'done'>('menu');
-  const [working, setWorking] = useState(false);
+  const [_working, setWorking] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [error, setError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');

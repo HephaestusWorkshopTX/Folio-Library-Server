@@ -165,7 +165,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               return { success: true };
             }
           }
-        } catch (absErr) {
+        } catch {
           // Fall through to Kavita test
         }
       }

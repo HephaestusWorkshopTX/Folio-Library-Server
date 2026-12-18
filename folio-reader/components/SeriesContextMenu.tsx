@@ -8,14 +8,12 @@ import {
   Modal,
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   TouchableWithoutFeedback,
   ActivityIndicator,
   TextInput,
   ScrollView,
   useWindowDimensions,
-  Platform,
 } from 'react-native';
 import { kavitaAPI, SeriesMetadata, Genre, Tag, Collection } from '../services/kavitaAPI';
 import { Typography, Spacing, Radius } from '../constants/theme';

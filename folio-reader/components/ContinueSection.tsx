@@ -40,9 +40,6 @@ interface ContinueSectionProps {
 
 function CircularProgress({ progress, size = 24, strokeWidth = 3 }: { progress: number; size?: number; strokeWidth?: number }) {
   const { colors } = useTheme();
-  const radius = (size - strokeWidth) / 2;
-  const circumference = radius * 2 * Math.PI;
-  const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   if (Platform.OS === 'web') {
     // Use CSS conic-gradient for web (no SVG needed)
@@ -102,7 +99,7 @@ function ContinueCard({
   onPress,
   onContextMenu,
   onPlay,
-  isPlaying,
+  isPlaying: _isPlaying,
   variant = 'compact',
   coverAspect = 2 / 3,
 }: {

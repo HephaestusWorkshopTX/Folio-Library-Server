@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
-import { useProfile, Profile } from '../../contexts/ProfileContext';
+import { useProfile } from '../../contexts/ProfileContext';
 import { kavitaAPI } from '../../services/kavitaAPI';
 import { absAPI } from '../../services/audiobookshelfAPI';
 import { credentials } from '../../config/credentials';
@@ -98,7 +98,7 @@ function KavitaConfigModal({ visible, onClose, onSuccess }: { visible: boolean; 
   const [status, setStatus] = useState('');
   const [statusOk, setStatusOk] = useState<boolean | null>(null);
   const [discoveredServers, setDiscoveredServers] = useState<DiscoveredServer[]>([]);
-  const [scanning, setScanning] = useState(false);
+  const [scanning] = useState(false);
   const [manualMode, setManualMode] = useState(false);
 
   useEffect(() => {
@@ -114,27 +114,6 @@ function KavitaConfigModal({ visible, onClose, onSuccess }: { visible: boolean; 
       // Auto-scan disabled - user can manually trigger if needed
     }
   }, [visible]);
-
-  async function runFullDiscovery() {
-    setScanning(true);
-    setStatus('Scanning your network for Kavita servers...');
-    try {
-      const servers = await discoverServers();
-      const kavitaServers = servers.filter(s => s.type === 'kavita');
-      setDiscoveredServers(kavitaServers);
-      if (kavitaServers.length === 0) {
-        setStatus('No servers found. Try manual entry below.');
-        setManualMode(true);
-      } else {
-        setStatus('');
-      }
-    } catch (e) {
-      setStatus('Scan failed. Try manual entry.');
-      setManualMode(true);
-    } finally {
-      setScanning(false);
-    }
-  }
 
   function selectServer(server: DiscoveredServer) {
     setUrl(server.url);
@@ -432,7 +411,7 @@ function ABSConfigModal({ visible, onClose, onSuccess }: { visible: boolean; onC
       } else {
         setStatus('');
       }
-    } catch (e) {
+    } catch {
       setStatus('Scan failed. Try manual entry.');
       setManualMode(true);
     } finally {
@@ -492,7 +471,7 @@ function ABSConfigModal({ visible, onClose, onSuccess }: { visible: boolean; onC
       const trackingMsg = jwtSuccess ? ' with progress tracking.' : '.';
       setStatus(`Connected! Found ${libraries.length} librar${libraries.length === 1 ? 'y' : 'ies'}${trackingMsg}`);
       setTimeout(() => { onSuccess?.(); onClose(); }, 800);
-    } catch (e: any) {
+    } catch {
       setStatusOk(false);
       setStatus(`Could not reach server — check URL and API key.`);
     } finally {
@@ -973,7 +952,7 @@ function ServerCard({
 
 function ProfileSection() {
   const { colors } = useTheme();
-  const { activeProfile, profiles, selectProfile, hasLegacyData, migrateLegacyData, loading } = useProfile();
+  const { activeProfile, profiles, selectProfile } = useProfile();
   const { logout } = useAuth();
   const router = useRouter();
   const styles = makeStyles(colors);
@@ -982,11 +961,6 @@ function ProfileSection() {
     await logout();
     await selectProfile(null);
     router.replace('/(auth)/login');
-  };
-
-  const handleMigrate = async () => {
-    const profile = await migrateLegacyData();
-    await selectProfile(profile.id);
   };
 
   // Show current profile with switch button only
@@ -1047,12 +1021,11 @@ function ProfileSection() {
 // ── Main Settings Screen ──────────────────────────────────────────────────────
 
 export default function SettingsScreen() {
-  const { serverUrl, serverType, kavitaConnected, absConnected, logoutKavita, logoutABS, recheckConnections } = useAuth();
+  const { serverType, kavitaConnected, absConnected, logoutKavita, logoutABS, recheckConnections } = useAuth();
   const { themeName, themeMode, fontName, setTheme, setThemeMode, setFont, colors, customFonts, setCustomFont, addCustomFont, removeCustomFont, activeCustomFontId, customThemeColors, setCustomTheme, uiGlowEnabled, uiAnimationsEnabled, setUiEffects, starfieldEnabled, setStarfieldEnabled } = useTheme();
   const [customBg, setCustomBg] = useState(customThemeColors.bg);
-  const [customAccent, setCustomAccent] = useState(customThemeColors.accent);
+  const [customAccent] = useState(customThemeColors.accent);
   const [customBgFocused, setCustomBgFocused] = useState(false);
-  const [customAccentFocused, setCustomAccentFocused] = useState(false);
   const styles = makeStyles(colors);
   const [kavitaModalVisible, setKavitaModalVisible] = useState(false);
   const [scanLoading, setScanLoading] = useState(false);
@@ -1144,8 +1117,6 @@ export default function SettingsScreen() {
       setAnalyzeLoading(false);
     }
   }
-
-  const displayUrl = serverUrl.replace(/^https?:\/\//, '');
 
   return (
     <View style={{

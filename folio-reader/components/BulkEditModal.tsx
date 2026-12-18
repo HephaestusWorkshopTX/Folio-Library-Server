@@ -202,7 +202,7 @@ export default function BulkEditModal({
         });
         setCreatedItems({ genres: [], tags: [], authors: [] });
         setNewName('');
-      } catch (e) {
+      } catch {
         setError('Failed to load metadata');
       } finally {
         setLoading(false);

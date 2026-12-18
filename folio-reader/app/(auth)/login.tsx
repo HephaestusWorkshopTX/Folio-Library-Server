@@ -15,9 +15,9 @@ import { ProfileSelector } from '../../components/ProfileSelector';
 import { Typography, Spacing, Radius, type ColorScheme } from '../../constants/theme';
 
 export default function LoginScreen() {
-  const { colors, uiGlowEnabled, uiAnimationsEnabled } = useTheme();
+  const { colors, uiAnimationsEnabled } = useTheme();
   const styles = makeStyles(colors);
-  const { activeProfile, loading: profileLoading } = useProfile();
+  const { loading: profileLoading } = useProfile();
   const router = useRouter();
 
   // Show profile selector with logo header

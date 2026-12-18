@@ -9,8 +9,10 @@
 ## Overview
 
 Audiobookshelf supports two authentication methods:
+
 1. **API Token** - Static token for simple access
-2. **JWT Authentication** - Username/password login for user-scoped access (progress tracking)
+2. **JWT Authentication** - Username/password login for user-scoped access
+   (progress tracking)
 
 ---
 
@@ -21,11 +23,13 @@ Audiobookshelf supports two authentication methods:
 **How to get:** ABS → Settings → Users → [User] → API Token
 
 **Usage:**
-```
+
+```http
 GET /api/libraries?token=API_TOKEN
 ```
 
 **Characteristics:**
+
 - Long-lived (doesn't expire)
 - Works for most read-only operations
 - **Cannot access user-specific data** (progress, bookmarks, etc.)
@@ -34,7 +38,8 @@ GET /api/libraries?token=API_TOKEN
 ### 2. JWT Authentication (For progress tracking)
 
 **Login Endpoint:**
-```
+
+```http
 POST /api/authorize
 Content-Type: application/json
 
@@ -44,11 +49,13 @@ Response: {"user": {...}, "token": "JWT_TOKEN"}
 ```
 
 **Using JWT:**
-```
+
+```http
 Authorization: Bearer <JWT_TOKEN>
 ```
 
 **Characteristics:**
+
 - Session-based (expires after inactivity)
 - Required for user-scoped endpoints
 - Enables progress tracking
@@ -60,22 +67,22 @@ Authorization: Bearer <JWT_TOKEN>
 
 ### Works with API Token
 
-| Endpoint | Notes |
-|----------|-------|
-| `GET /api/libraries` | List all libraries |
-| `GET /api/libraries/:id/items` | Get library items |
-| `GET /api/items/:id` | Get item details (without progress) |
-| `GET /api/items/:id/cover` | Cover images |
+| Endpoint                       | Notes                               |
+| ------------------------------ | ----------------------------------- |
+| `GET /api/libraries`           | List all libraries                  |
+| `GET /api/libraries/:id/items` | Get library items                   |
+| `GET /api/items/:id`           | Get item details (without progress) |
+| `GET /api/items/:id/cover`     | Cover images                        |
 
 ### Requires JWT Token
 
-| Endpoint | Notes |
-|----------|-------|
-| `GET /api/me` | Current user info |
-| `GET /api/me/progress` | User progress data |
-| `GET /api/items/:id?include=progress` | Item with progress |
-| `POST /api/session` | Start playback session |
-| `PATCH /api/me/progress/:id` | Update progress |
+| Endpoint                              | Notes                  |
+| ------------------------------------- | ---------------------- |
+| `GET /api/me`                         | Current user info      |
+| `GET /api/me/progress`                | User progress data     |
+| `GET /api/items/:id?include=progress` | Item with progress     |
+| `POST /api/session`                   | Start playback session |
+| `PATCH /api/me/progress/:id`          | Update progress        |
 
 ---
 
@@ -108,7 +115,8 @@ GET /api/libraries?token=API_TOKEN
 Authorization: Bearer JWT_TOKEN
 ```
 
-**Why:** ABS endpoints vary in what they accept. Some need the query param, some need the header, some work with either.
+**Why:** ABS endpoints vary in what they accept. Some need the query param, some
+need the header, some work with either.
 
 ---
 
@@ -151,14 +159,15 @@ curl "http://YOUR_ABS:13378/api/items/ITEM_ID?include=progress" \
 
 1. **Progress requires JWT** - API token alone won't sync progress
 2. **JWT expires** - Need re-login after server restart/session timeout
-3. **Cover uploads** - Require proxy for external URLs (ABS can't fetch external images)
+3. **Cover uploads** - Require proxy for external URLs (ABS can't fetch external
+   images)
 
 ---
 
 ## Changelog
 
-| Date | Change | Commit |
-|------|--------|--------|
+| Date       | Change                       | Commit  |
+| ---------- | ---------------------------- | ------- |
 | 2026-04-27 | Documented dual auth pattern | Initial |
 
 ---
@@ -173,10 +182,10 @@ curl "http://YOUR_ABS:13378/api/items/ITEM_ID?include=progress" \
 
 ## Key Differences from Kavita
 
-| Aspect | Kavita | ABS |
-|--------|--------|-----|
-| Primary auth | JWT (v0.8+) | API Token |
-| Login endpoint | `POST /api/Account/login` | `POST /api/authorize` |
-| Image auth | `?apiKey=` param | `?token=` param |
-| Progress tracking | Built-in to API key | Requires JWT |
-| Token lifetime | JWT expires | API token is permanent |
+| Aspect            | Kavita                    | ABS                    |
+| ----------------- | ------------------------- | ---------------------- |
+| Primary auth      | JWT (v0.8+)               | API Token              |
+| Login endpoint    | `POST /api/Account/login` | `POST /api/authorize`  |
+| Image auth        | `?apiKey=` param          | `?token=` param        |
+| Progress tracking | Built-in to API key       | Requires JWT           |
+| Token lifetime    | JWT expires               | API token is permanent |
