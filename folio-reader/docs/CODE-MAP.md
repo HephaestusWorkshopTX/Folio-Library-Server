@@ -22,12 +22,14 @@ Find by **symbol name** ([navigation.md](../../../../.devin/rules/navigation.md)
 | Cover upload prep (WebP→JPEG) | `services/coverImage.ts` | `prepareCoverForUpload`, `needsTranscode` |
 | Cover cache busting | `services/coverVersion.ts` | `bumpCoverVersion`, `getCoverToken`, `useCoverVersion` |
 | Back with fallback | `services/navigation.ts` | `goBack` |
+| Library resync | `services/libraryResync.ts`, `hooks/useLibraryResync.ts` | `resyncLibraries`, `formatResyncError`, `useLibraryResync` |
 
 ## UI building blocks
 
 | Concern | Path | Symbols |
 | --- | --- | --- |
 | Filters / chips | `components/FilterComponents.tsx` | `FilterRow`, `GradientChip`, `CompactFilterRow` |
+| Tab header | `components/TabHeader.tsx` | `TabHeader` (optional `onResync` / `resyncing` header button) |
 | Audio playback | `contexts/AudioPlayerContext.tsx` | `AudioPlayerProvider`, `useAudioPlayer` |
 | Profiles | `contexts/ProfileContext.tsx` | `ProfileProvider`, `useProfile` |
 

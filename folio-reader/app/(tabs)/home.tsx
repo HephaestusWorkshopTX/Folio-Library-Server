@@ -20,6 +20,7 @@ import SearchBar from '../../components/SearchBar';
 import { useCoverVersion } from '../../services/coverVersion';
 import TabHeader from '../../components/TabHeader';
 import { useGridColumns } from '../../hooks/useGridColumns';
+import { useLibraryResync } from '../../hooks/useLibraryResync';
 import { useTheme } from '../../contexts/ThemeContext';
 import { Typography, Spacing } from '../../constants/theme';
 import { Ionicons } from '@expo/vector-icons';
@@ -70,6 +71,10 @@ export default function HomeScreen() {
       loadContinueRows();
     }, [loadContinueRows])
   );
+
+  const { resyncing, triggerResync } = useLibraryResync('both', {
+    onAfterResync: loadContinueRows,
+  });
 
   useEffect(() => {
     if (!searchQuery) {
@@ -134,6 +139,9 @@ export default function HomeScreen() {
         title="Home"
         count={searched ? results.length : undefined}
         countLabel="results"
+        onResync={triggerResync}
+        resyncing={resyncing}
+        resyncLabel="Resync"
       />
       <View style={{ height: Spacing.md }} />
 

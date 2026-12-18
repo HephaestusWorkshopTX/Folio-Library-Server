@@ -22,6 +22,7 @@ import { getButtonGradient } from '../../constants/theme';
 import { useTheme } from '../../contexts/ThemeContext';
 import { SeriesCard } from '../../components/SeriesCard';
 import { useGridColumns } from '../../hooks/useGridColumns';
+import { useLibraryResync } from '../../hooks/useLibraryResync';
 import SeriesContextMenu from '../../components/SeriesContextMenu';
 import GenreTagContextMenu, { ChipType } from '../../components/GenreTagContextMenu';
 import BulkEditModal from '../../components/BulkEditModal';
@@ -651,6 +652,11 @@ export default function EbooksScreen() {
     fetchSeries(0, true);
   };
 
+  const { resyncing, triggerResync } = useLibraryResync('kavita', {
+    kavitaLibraryId: selectedLibraryIds.length === 1 ? selectedLibraryIds[0] : null,
+    onAfterResync: onRefresh,
+  });
+
   // Extract authors from loaded series metadata
   useEffect(() => {
     const extractAuthorsFromSeries = async () => {
@@ -860,6 +866,9 @@ export default function EbooksScreen() {
         libraries={libraries}
         selectedLibraryId={primaryLibraryId}
         onSelectLibrary={selectLibrary}
+        onResync={triggerResync}
+        resyncing={resyncing}
+        resyncLabel="Resync"
       />
 
       <SearchBar

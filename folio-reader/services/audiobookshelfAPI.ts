@@ -450,6 +450,11 @@ class AudiobookshelfAPI {
     return { items: res.data.results ?? [], total: res.data.total ?? 0 };
   }
 
+  async scanLibrary(libraryId: string): Promise<void> {
+    if (!this.hasCredentials()) return;
+    await this.client.post(`/api/libraries/${libraryId}/scan`);
+  }
+
   async scanAllLibraries(): Promise<void> {
     if (!this.hasCredentials()) return;
     const libraries = await this.getLibraries();

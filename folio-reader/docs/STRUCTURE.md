@@ -360,6 +360,13 @@ Statistics calculation and formatting.
 - `formatDuration(minutes)`: Format as "Xh Ym"
 - `getDayName(day)`, `getMonthName(month)`: Date helpers
 
+### services/libraryResync.ts & hooks/useLibraryResync.ts
+Server-side library rescan trigger for Kavita and Audiobookshelf.
+
+- `resyncLibraries(target, opts)`: Runs configured Kavita and/or ABS library scans via `Promise.allSettled` and summarizes partial/full outcomes
+- `formatResyncError(err)`: Translates HTTP 401/403 and network failures into concise user messages
+- `useLibraryResync(target, opts)`: Hook managing pending state, double-tap guard, toast notification, and delayed view refresh for `TabHeader` resync buttons
+
 ---
 
 ## App Routes (Additional)

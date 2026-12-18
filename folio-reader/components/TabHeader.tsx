@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet, ScrollView, Platform } from 'react-native';
+import { View, Text, Image, TouchableOpacity, ActivityIndicator, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../contexts/ThemeContext';
@@ -16,9 +16,23 @@ interface TabHeaderProps {
   onSelectLibrary?: (id: string | number) => void;
   isSelectionMode?: boolean;
   onToggleSelection?: () => void;
+  onResync?: () => void;
+  resyncing?: boolean;
+  resyncLabel?: string;
 }
 
-export default function TabHeader({ title, count, countLabel, hasMore, serverName, libraries, selectedLibraryId, onSelectLibrary, isSelectionMode, onToggleSelection }: TabHeaderProps) {
+export default function TabHeader({
+  title,
+  count,
+  countLabel,
+  hasMore,
+  serverName,
+  isSelectionMode,
+  onToggleSelection,
+  onResync,
+  resyncing = false,
+  resyncLabel = 'Resync',
+}: TabHeaderProps) {
   const router = useRouter();
   const { colors } = useTheme();
 
@@ -112,6 +126,47 @@ export default function TabHeader({ title, count, countLabel, hasMore, serverNam
                 color: isSelectionMode ? colors.accent : colors.textSecondary,
               }}>
                 {isSelectionMode ? 'Done' : 'Select'}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {onResync && (
+            <TouchableOpacity
+              onPress={onResync}
+              disabled={resyncing}
+              accessibilityRole="button"
+              accessibilityLabel={resyncing ? 'Resyncing libraries' : resyncLabel}
+              accessibilityState={{ disabled: resyncing, busy: resyncing }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 4,
+                paddingHorizontal: Spacing.sm,
+                paddingVertical: Spacing.xs,
+                borderRadius: Radius.md,
+                backgroundColor: resyncing
+                  ? colors.accentSoft
+                  : Platform.OS === 'web'
+                    ? 'rgba(12, 14, 28, 0.4)'
+                    : colors.surface,
+                borderWidth: 1,
+                borderColor: resyncing ? colors.accent : colors.border,
+                opacity: resyncing ? 0.85 : 1,
+              } as any}
+              activeOpacity={0.75}
+            >
+              {resyncing ? (
+                <ActivityIndicator size="small" color={colors.accent} />
+              ) : (
+                <Ionicons name="sync-outline" size={14} color={colors.textSecondary} />
+              )}
+              <Text
+                style={{
+                  fontSize: Typography.xs,
+                  fontWeight: Typography.medium,
+                  color: resyncing ? colors.accent : colors.textSecondary,
+                }}
+              >
+                {resyncing ? 'Syncing…' : resyncLabel}
               </Text>
             </TouchableOpacity>
           )}

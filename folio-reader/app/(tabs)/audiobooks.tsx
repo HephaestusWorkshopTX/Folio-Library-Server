@@ -20,6 +20,7 @@ import { AudiobookCard } from '../../components/AudiobookCard';
 import { FilterDropdown, FilterPill } from '../../components/FilterDropdowns';
 import { FilterRowNoLabel } from '../../components/FilterComponents';
 import { useGridColumns } from '../../hooks/useGridColumns';
+import { useLibraryResync } from '../../hooks/useLibraryResync';
 import SearchBar, { FILTER_BAR_INSET } from '../../components/SearchBar';
 import ABSBulkEditModal from '../../components/ABSBulkEditModal';
 
@@ -376,6 +377,11 @@ export default function AudiobooksScreen() {
     }
   }
 
+  const { resyncing, triggerResync } = useLibraryResync('abs', {
+    absLibraryId: selectedLibraryId,
+    onAfterResync: onRefresh,
+  });
+
   function loadMore() {
     if (!hasMore || loadingMore || !selectedLibraryId) return;
     setLoadingMore(true);
@@ -488,6 +494,9 @@ export default function AudiobooksScreen() {
         countLabel="items" 
         hasMore={hasMore} 
         serverName="Audiobookshelf"
+        onResync={triggerResync}
+        resyncing={resyncing}
+        resyncLabel="Resync"
       />
 
       <SearchBar
